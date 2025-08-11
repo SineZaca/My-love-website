@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Enter the Secret</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      background-color: black;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 100px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      font-size: 16px;
+      margin-bottom: 10px;
+    }
+
+    .btn-gif-container {
+      display: inline-flex;
+      align-items: center;
+      gap: 15px;
+      margin-top: 15px;
+    }
+
+    button {
+      background-color: crimson;
+      color: cyan;
+      cursor: pointer;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #eee;
+    }
+
+    img {
+      width: 80px;
+      display: none; /* Hidden until shown */
+      user-select: none;
+    }
+
+    /* Hearts styling */
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 4s linear forwards;
+      color: red;
+      z-index: 2;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* Fade to black overlay */
+    .fade-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: black;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 5;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .fade-overlay.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <h1>💌 Welcome, My Love 💌</h1>
+  <p>Enter the secret password to open your surprise:</p>
+  <input
+    type="password"
+    id="passwordInput"
+    placeholder="Enter password"
+    autocomplete="off"
+  />
+
+  <div class="btn-gif-container">
+    <button onclick="checkPassword()">Unlock</button>
+    <img id="wrongGif" src="boo.gif" alt="Wrong password" />
+    <img id="correctGif" src="yaas!.gif" alt="Correct password" />
+  </div>
+
+  <p id="error" style="color: white; margin-top: 15px;"></p>
+
+  <!-- Fade overlay -->
+  <div id="fade" class="fade-overlay"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: beige;  /* Beige background for all pages */
+    color: #ff4d6d;           /* Romantic pinkish text color */
+    text-align: center;
+    margin: 0;
+    padding: 20px;
+}
+
+nav {
+    background-color: #ff4d6d;  /* Pink/red nav background */
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    margin: 0 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+header, h2, p, ul {
+    margin-top: 20px;
+}
+
+ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+button {
+    background-color: #ff4d6d;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    cursor: pointer;
+    border-radius: 10px;
+    font-size: 16px;
+}
+
+button:hover {
+    background-color: #e6004c;
+}
+
+/* Optional: center input/button on password page */
+.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 100px;
+}
